@@ -1,0 +1,77 @@
+[gml_api]
+module GMBigNum;
+
+// GMBigNum: the native part, exact whole numbers of any size. Numbers come in and go out as decimal text ("-12345").
+// Games call the bignum_int_* functions of the script GMBigNum_int, which use these when the extension is there and
+// pure GML when it is not. Input text may have spaces around it, a sign, a fraction and an exponent ("1.5e3" is 1500;
+// fractions are cut off toward zero). A function that fails returns "" (or the number named) and sets
+// __bignum_native_last_error.
+
+// ---------------------------------------------------------------------------------------------------------------------
+// General
+// ---------------------------------------------------------------------------------------------------------------------
+
+// "GMBigNum 1.0.0"
+[global, bind = typed_gml]
+function __bignum_native_version() : string;
+
+// True once the native part can be called. On HTML5 the WebAssembly part loads a moment after the game starts
+[global, bind = typed_gml]
+function __bignum_native_ready() : bool;
+
+// Message of the last call that failed ("" after a call that worked)
+[global, bind = typed_gml]
+function __bignum_native_last_error() : string;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Whole numbers
+// ---------------------------------------------------------------------------------------------------------------------
+
+// The text in its plain form: "  +0042 " gives "42", "1.5e3" gives "1500". "" if it is not a number
+[global, bind = typed_gml]
+function __bignum_native_parse(a : string) : string;
+
+[global, bind = typed_gml]
+function __bignum_native_add(a : string, b : string) : string;
+
+[global, bind = typed_gml]
+function __bignum_native_sub(a : string, b : string) : string;
+
+[global, bind = typed_gml]
+function __bignum_native_mul(a : string, b : string) : string;
+
+// Whole part of a / b, rounded toward zero (like GML's div). "" when b is 0
+[global, bind = typed_gml]
+function __bignum_native_div(a : string, b : string) : string;
+
+// What is left of a / b; it has a's sign (like GML's mod). "" when b is 0
+[global, bind = typed_gml]
+function __bignum_native_mod(a : string, b : string) : string;
+
+// a to the power p, a whole number from 0 up
+[global, bind = typed_gml]
+function __bignum_native_pow(a : string, p : real) : string;
+
+// Whole part of the square root. "" for negative numbers
+[global, bind = typed_gml]
+function __bignum_native_sqrt(a : string) : string;
+
+// Greatest common divisor, never negative
+[global, bind = typed_gml]
+function __bignum_native_gcd(a : string, b : string) : string;
+
+// n! for n from 0 to 1000000
+[global, bind = typed_gml]
+function __bignum_native_factorial(n : real) : string;
+
+// -1, 0 or 1 as a is smaller, equal or larger than b; -2 when either is not a number
+[global, bind = typed_gml]
+function __bignum_native_cmp(a : string, b : string) : real;
+
+// With sep between groups of three digits: "1,234,567"
+[global, bind = typed_gml]
+function __bignum_native_format(a : string, sep : string) : string;
+
+// Number of digits, without the sign (0 has 1). -1 when a is not a number
+[global, bind = typed_gml]
+function __bignum_native_digits(a : string) : real;

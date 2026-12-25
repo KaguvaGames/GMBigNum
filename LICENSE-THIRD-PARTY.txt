@@ -1,0 +1,41 @@
+Other people's work in GMBigNum.
+
+1. The design of the fast bignums (a mantissa and an exponent, normalised so that 1 <= |mantissa| < 10, and adding by
+   scaling both mantissas to 15-digit whole numbers) follows break_infinity.js by Patashu,
+   https://github.com/Patashu/break_infinity.js (MIT License). GMBigNum's GML and C++ were written for this repository:
+   no code of break_infinity.js is in it.
+
+2. Only in the HTML5 file (extensions/GMBigNum/GMBigNum.js): the WebAssembly module was compiled with Emscripten 4.0.15, and
+   parts of its C and C++ libraries are inside it. If your game is exported for HTML5 with the extension in it, give this
+   text with the game.
+
+   musl libc, https://musl.libc.org
+
+   Copyright (c) 2005-2020 Rich Felker, et al.
+
+   Permission is hereby granted, free of charge, to any person obtaining
+   a copy of this software and associated documentation files (the
+   "Software"), to deal in the Software without restriction, including
+   without limitation the rights to use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to
+   the following conditions:
+
+   The above copyright notice and this permission notice shall be
+   included in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   libc++ and compiler-rt, https://llvm.org: Apache License 2.0 with LLVM Exceptions. The exception says that compiled
+   forms of this code need no notice.
+
+3. The demo's font is baked from Noto Sans Mono (tools/assets/notosansmono-regular.ttf; the picture
+   fonts/fnt_demo/fnt_demo.png is made from it), Copyright 2015 Google LLC, SIL Open Font License, Version 1.1: the full text
+   is in tools/assets/OFL.txt.
+   Only the demo uses it; the library doesn't.

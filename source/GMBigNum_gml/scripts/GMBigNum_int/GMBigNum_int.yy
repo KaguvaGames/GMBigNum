@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMBigNum_int",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMBigNum_int",
+  "parent":{"name":"GMBigNum","path":"folders/GMBigNum.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMBigNum_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMBigNum_API",
+  "parent":{"name":"GMBigNum","path":"folders/GMBigNum.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

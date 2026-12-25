@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMBigNum_fast",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMBigNum_fast",
+  "parent":{"name":"GMBigNum","path":"folders/GMBigNum.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
