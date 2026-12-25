@@ -93,7 +93,7 @@ The self-test checks:
   schoolbook). They run once in native code and once in GML, and both must give the same text;
 - the demo played by its bot for two minutes.
 
-Eleven checksums of the results must be the same on every platform. All gave `eaf89a082af02094`.
+Eleven checksums of the results must be the same on every platform. All gave `eaf89a082af02094`, on the two real phones too.
 
 | Platform | Passed | Failed | Big integers |
 |---|---|---|---|
@@ -103,11 +103,13 @@ Eleven checksums of the results must be the same on every platform. All gave `ea
 | HTML5 (Edge, headless) | 2837 | 0 | native (WebAssembly, 18 KB gzipped) |
 | Android (emulator, arm64) | 2837 | 0 | native (.so), GML below 250 digits |
 | iOS (simulator) | 2837 | 0 | native (xcframework) |
+| **Pixel 9** (real phone) | 2837 | 0 | native (.so), GML below 250 digits |
+| **iPhone 13** (real phone) | 2837 | 0 | native (xcframework) |
 
 All are VM builds of GameMaker 2024.14.4.268. The native core was also checked against Python's integers on 5,018 random and
 edge cases (`tests/core`).
 
-**Never tried:** real phones and tablets, YYC builds, Firefox and Safari, consoles.
+**Never tried:** tablets, other phones, YYC builds, Firefox and Safari, consoles.
 
 ### Speed of fast bignums
 
@@ -119,6 +121,8 @@ Nanoseconds for one call (VM builds). `out` means the answer was written into an
 | macOS (Mac mini) | 990 | 756 | 491 | 6008 | 16.9 ms |
 | HTML5 (Edge on a laptop) | 536 | 445 | 193 | 1721 | 9.8 ms |
 | Android (emulator) | 2982 | 1457 | 1160 | 13152 | 29.9 ms |
+| Pixel 9 | 1107 | 891 | 602 | 9557 | 19.1 ms |
+| iPhone 13 | 861 | 649 | 435 | 5502 | 14.9 ms |
 | Linux (virtual machine) | 5123 | 3967 | 2841 | 34554 | 96.6 ms |
 
 \* `bignum_mul(n, 1.0001, n); bignum_add(n, inc, n);` for 10,000 different bignums.
@@ -144,7 +148,7 @@ were correct, but 20 to 400 times slower than the same work in C++. Even with th
 native is far ahead. So the work is done by a small C++ core of our own (base 10^9, Karatsuba, Knuth's algorithm D), and the
 GML version stays as the fallback and as a check in the self-test.
 
-On Android each call into an extension goes through Java and costs about 0.2 ms. There, numbers with fewer than 250 digits
+On Android each call into an extension goes through Java and costs about 0.15 to 0.2 ms (Pixel 9: 150 µs even for 10 digits). There, numbers with fewer than 250 digits
 (all inputs together) are worked out in GML, which is quicker for them. The answers are the same either way.
 
 ## Building the native part
