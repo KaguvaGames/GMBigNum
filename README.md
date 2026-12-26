@@ -12,8 +12,8 @@ size, every digit kept, for the things that must not round (counters, IDs, facto
   logarithms, rounding and comparing, plus the sums idle games need: what 25 more machines cost, and how many you can afford.
   They are pure GML, so they run on every platform.
 - **Thousands of updates a frame:** every function can write its answer into an existing bignum, so `bignum_add(gold,
-  income, gold)` creates nothing for the garbage collector. 10,000 multiply-and-add updates take 10 to 45 ms on the machines
-  below, so about 4,000 to 17,000 fit in one 60 fps frame (numbers below).
+  income, gold)` creates nothing for the garbage collector. 10,000 multiply-and-add updates take 10 to 45 ms on our PC,
+  Mac and phones (97 ms on a slow virtual machine), so about 4,000 to 17,000 fit in one 60 fps frame (numbers below).
 - **Clear text in five styles:** short suffixes (K, M, B, T, then aa, ab ... zz, then aaa), scientific, engineering, words
   (thousand ... centillion and beyond) and plain digits with separators. `bignum_to_string` and `bignum_from_string` save and
   load a bignum exactly.
@@ -56,6 +56,20 @@ show_debug_message(bignum_int_format(q));                     // with a comma ev
 ```
 
 All 87 functions: [docs/API.md](docs/API.md).
+
+## When to use it
+
+**A good choice for:**
+
+- Idle and clicker games whose numbers grow past what GameMaker can hold, shown as 1.23K or 4.56aa.
+- Working out what 25 more machines cost, or how many the player can afford, in one call.
+- Exact whole numbers of any length, 20 to 270 times faster than the same work in GML.
+
+**Better with something else:**
+
+- Games whose numbers stay under about 1e300: GameMaker's normal numbers are much faster and need no extension.
+- Whole numbers up to 64 bits that must be exact: GameMaker's int64 is built in.
+- Changing tens of thousands of big numbers every frame: 10,000 updates took 10 to 45 ms on our PC, Mac and phones.
 
 ## Install
 
