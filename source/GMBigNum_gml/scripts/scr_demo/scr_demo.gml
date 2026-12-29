@@ -255,7 +255,7 @@ function demo_draw() {
     if (D.stress) line += "    stress: " + string(D.stress_n) + " bignums multiplied and added in " + string_format(D.stress_ms, 1, 2) + " ms";
     demo_say(24, 628, line, DEMO_SMALL);
     demo_say(24, 652, "exact integer: " + string(D.faster) + "! = " + demo_short_digits(bignum_int_to_string(bignum_int_factorial(D.faster))), DEMO_SMALL);
-    demo_say(24, 676, "S style, A auto-buy, Space mine. Uses GMBigNum by Kaguva Games.", DEMO_SMALL);
+    demo_say(24, 676, "S style, A auto-buy, Space mine. Uses GMBigNum by Kaguva.", DEMO_SMALL);
 }
 
 function demo_plural(name) {

@@ -186,12 +186,12 @@ Checked on 25 December 2026.
 
 ## Support
 
-GMBigNum is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMBigNum is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-Free for any purpose, also in games you sell, with one line in the credits: "Uses GMBigNum by Kaguva Games". See
+Free for any purpose, also in games you sell, with one line in the credits: "Uses GMBigNum by Kaguva". See
 [LICENSE](LICENSE).
 
 GMBigNum isn't made or endorsed by the authors of break_infinity.js or by YoYo Games. Other people's work inside it (on

@@ -1,5 +1,5 @@
 // GMBigNum exact integers: the native core. Whole numbers of any size in base 10^9, read from and written to decimal text.
-// Uses GMBigNum by Kaguva Games.
+// Uses GMBigNum by Kaguva.
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// GMBigNum exact integers: the native core (see bn_int.h). Uses GMBigNum by Kaguva Games.
+// GMBigNum exact integers: the native core (see bn_int.h). Uses GMBigNum by Kaguva.
 #include "bn_int.h"
 
 #include <algorithm>

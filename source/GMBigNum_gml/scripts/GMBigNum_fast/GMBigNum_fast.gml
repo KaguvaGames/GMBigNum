@@ -1,4 +1,4 @@
-// GMBigNum: very large numbers for idle and clicker games, in pure GML. Uses GMBigNum by Kaguva Games.
+// GMBigNum: very large numbers for idle and clicker games, in pure GML. Uses GMBigNum by Kaguva.
 //
 // A number is an array [mantissa, exponent]: value = mantissa * 10^exponent, with 1 <= |mantissa| < 10 (or both 0) and a
 // whole exponent up to about 9e15 either way, so numbers reach about 1e9000000000000000. The design follows

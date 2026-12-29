@@ -1,4 +1,4 @@
-// GMBigNum exact integers: whole numbers of any size, every digit kept. Uses GMBigNum by Kaguva Games.
+// GMBigNum exact integers: whole numbers of any size, every digit kept. Uses GMBigNum by Kaguva.
 //
 // A big integer is plain text in decimal: "-123456789012345678901234567890". Save it, show it, use it as a map key or
 // compare it with == (two equal big integers are always the same text). Every function takes big integers, digit
